@@ -221,6 +221,16 @@ class StandaloneUserscriptReleaseWorkflowTests(unittest.TestCase):
                 self.assertNotIn("--force", section)
 
 class PagesRetryContractTests(unittest.TestCase):
+    def test_live_audit_outcome_survives_artifact_expiry_in_drift_issue(self) -> None:
+        audit = WATCH_WORKFLOW.split("  audit:\n", 1)[1].split("  candidate-proof:\n", 1)[0]
+        issue = WATCH_WORKFLOW.split("  report-failure:\n", 1)[1].split("  report-recovery:\n", 1)[0]
+        self.assertIn("audit_phase: ${{ steps.result.outputs.phase }}", audit)
+        self.assertIn("audit_outcome: ${{ steps.queue.outputs.audit_outcome }}", audit)
+        self.assertIn("AUDIT_PHASE: ${{ needs.audit.outputs.audit_phase }}", issue)
+        self.assertIn("AUDIT_OUTCOME: ${{ needs.audit.outputs.audit_outcome }}", issue)
+        self.assertIn("Last audit phase: ${AUDIT_PHASE:-unavailable}", issue)
+        self.assertIn("Live results: ${AUDIT_OUTCOME:-unavailable}", issue)
+
     def test_audit_job_budget_exceeds_all_subprocess_timeouts_and_margin(self) -> None:
         audit_section = WATCH_WORKFLOW.split("  audit:\n", 1)[1].split(
             "  candidate-proof:\n", 1

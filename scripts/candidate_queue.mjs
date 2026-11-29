@@ -409,6 +409,48 @@ function discoverAuditInputs(evidencePath) {
   return { reportPath, orderedDrafts };
 }
 
+function summarizeAuditReport(report) {
+  if (!Array.isArray(report?.results) || report.results.length === 0) {
+    return "No live article results were produced.";
+  }
+  const profiles = new Map();
+  let passed = 0;
+  let blocked = 0;
+  let sourceError = 0;
+  let articleFailure = 0;
+  let unknown = 0;
+  for (const result of report.results) {
+    const profileKey = [result?.siteId, result?.profile].every(
+      (value) => typeof value === "string" && /^[a-z0-9-]{1,32}$/u.test(value),
+    ) ? `${result.siteId}/${result.profile}` : "unknown";
+    const profile = profiles.get(profileKey) ?? { total: 0, passed: 0 };
+    profile.total += 1;
+    profiles.set(profileKey, profile);
+    if (result?.passed === true) {
+      profile.passed += 1;
+      passed += 1;
+      continue;
+    }
+    const responses = [result?.sourceClassification, result?.userscript?.sourceClassification];
+    if (responses.some((response) => response?.subkind === "waf-or-challenge")) {
+      blocked += 1;
+    } else if (responses.some((response) => response?.kind === "source-or-infrastructure-failure")) {
+      sourceError += 1;
+    } else if (responses.some((response) => response?.kind === "article-response")) {
+      articleFailure += 1;
+    } else {
+      unknown += 1;
+    }
+  }
+  const coverage = [...profiles].sort(([left], [right]) => left.localeCompare(right))
+    .slice(0, 20)
+    .map(([key, profile]) => `${key} ${profile.passed}/${profile.total}`)
+    .join(", ");
+  return `${passed}/${report.results.length} live targets passed. Failures: ` +
+    `${blocked} access denials or challenges, ${sourceError} other source failures, ` +
+    `${articleFailure} after an article response, ${unknown} unclassified. Coverage: ${coverage}.`;
+}
+
 function createQueue(values) {
   const evidencePath = required(values, "evidence-dir");
   const outputPath = required(values, "output-dir");
@@ -478,7 +520,13 @@ function createQueue(values) {
       index,
     })),
   };
+  const auditOutcome = summarizeAuditReport(
+    emittedQueue.auditReport === null
+      ? null
+      : readJson(path.join(outputPath, emittedQueue.auditReport.file)),
+  );
   appendGithubOutput(githubOutput, {
+    audit_outcome: auditOutcome,
     candidate_batch_size: emittedQueue.batch.batchSize,
     candidate_batch_start: emittedQueue.batch.batchStart,
     candidate_count: emittedQueue.batch.batchSize,
@@ -487,6 +535,7 @@ function createQueue(values) {
     candidate_total: emittedQueue.batch.total,
     queue_sha256: emittedQueueSha256,
   });
+  process.stdout.write(`Live audit outcome: ${auditOutcome}\n`);
   process.stdout.write(
     `SEALED candidate queue: ${emittedQueue.candidates.length} total, ` +
       `${emittedQueue.batch.batchSize} in batch at ${emittedQueue.batch.batchStart}, ` +
