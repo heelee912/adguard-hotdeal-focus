@@ -214,6 +214,37 @@ class CandidateQueueWorkflowTests(unittest.TestCase):
             check=check,
         )
 
+    def test_queue_reports_live_failure_categories_without_publisher_text(self) -> None:
+        article = {"kind": "article-response"}
+        challenge = {"kind": "source-or-infrastructure-failure", "subkind": "waf-or-challenge"}
+        missing = {"kind": "source-or-infrastructure-failure", "subkind": "missing-final-main-document-response"}
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            evidence = self._write_evidence(root, [])
+            mobile = {"siteId": "ppomppu", "profile": "mobile"}
+            self._write_json(evidence / "run-1" / "audit-report.json", {"results": [
+                {**mobile, "passed": True, "sourceClassification": article},
+                {**mobile, "passed": False, "sourceClassification": article, "userscript": {"sourceClassification": challenge}},
+                {**mobile, "passed": False, "sourceClassification": missing},
+                {**mobile, "passed": False, "sourceClassification": article, "failures": ["publisher text must not be logged"]},
+                {"siteId": "unsafe\n::error::publisher text", "profile": "mobile", "passed": False},
+            ]})
+            github_output = root / "output.txt"
+            result = self._run(
+                "create-queue", "--evidence-dir", evidence, "--base-sha", BASE_SHA,
+                "--run-number", "1", "--output-dir", root / "queue",
+                "--github-output", github_output,
+            )
+            summary = (
+                "1/5 live targets passed. Failures: 1 access denials or challenges, "
+                "1 other source failures, 1 after an article response, 1 unclassified. "
+                "Coverage: ppomppu/mobile 1/4, unknown 0/1."
+            )
+            self.assertIn(f"Live audit outcome: {summary}", result.stdout)
+            self.assertIn(f"audit_outcome={summary}", github_output.read_text("utf-8").splitlines())
+            self.assertNotIn("publisher text", result.stdout)
+            self.assertNotIn("publisher text", github_output.read_text("utf-8"))
+
     def test_queue_preserves_audit_order_and_matrix_is_minimal(self) -> None:
         fingerprints = ["f" * 24, "0" * 24]
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -250,6 +281,7 @@ class CandidateQueueWorkflowTests(unittest.TestCase):
                 for line in (root / "github-output.txt").read_text("utf-8").splitlines()
             )
             matrix = json.loads(output_lines["candidate_matrix"])
+            self.assertEqual("No live article results were produced.", output_lines["audit_outcome"])
             self.assertEqual(
                 [
                     {"fingerprint": fingerprints[0], "index": 0},

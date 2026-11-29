@@ -29,6 +29,8 @@ jobs:
     outputs:
       base_sha: ${{ steps.base.outputs.sha }}
       failed: ${{ steps.result.outputs.failed }}
+      audit_phase: ${{ steps.result.outputs.phase }}
+      audit_outcome: ${{ steps.queue.outputs.audit_outcome }}
       candidate_count: ${{ steps.queue.outputs.candidate_count }}
       candidate_total: ${{ steps.queue.outputs.candidate_total }}
       candidate_batch_start: ${{ steps.queue.outputs.candidate_batch_start }}
@@ -103,6 +105,7 @@ jobs:
           exit 0
 
       - name: Install GitHub-hosted Chromium
+        id: chromium
         if: steps.preflight.outputs.status == '0'
         run: npx playwright install --with-deps chromium
 
@@ -120,7 +123,9 @@ jobs:
             tests.test_workflow_contract.AuditProofLeaseAndExpectationTests.test_projected_hide_selector_uses_native_document_qsa_semantics \
             || status=1
           timeout --kill-after=5s 60s npm run test:tamper || status=1
+          phase=fixture-checks
           if [[ "${status}" == "0" ]]; then
+            phase=live-articles
             timeout --kill-after=15s 210m xvfb-run -a npm run audit:dom -- \
               --headed \
               --no-discover-algumon \
@@ -129,6 +134,7 @@ jobs:
               --synthesize-candidates || status=1
           fi
           echo "status=${status}" >> "${GITHUB_OUTPUT}"
+          echo "phase=${phase}" >> "${GITHUB_OUTPUT}"
           exit 0
 
       - name: Publish the full-audit outcome
@@ -136,6 +142,14 @@ jobs:
         id: result
         shell: bash
         run: |
+          if [[ "${{ steps.preflight.outputs.status }}" != "0" ]]; then
+            phase=preflight
+          elif [[ "${{ steps.chromium.outcome }}" != "success" ]]; then
+            phase=browser-setup
+          else
+            phase="${{ steps.live.outputs.phase }}"
+          fi
+          echo "phase=${phase:-unavailable}" >> "${GITHUB_OUTPUT}"
           if [[ "${{ steps.preflight.outputs.status }}" == "0" && \
                 "${{ steps.live.outputs.status }}" == "0" ]]; then
             echo "failed=false" >> "${GITHUB_OUTPUT}"
@@ -1087,6 +1101,8 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_ID: ${{ github.run_id }}
           AUDITED_BASE_SHA: ${{ needs.audit.outputs.base_sha }}
+          AUDIT_PHASE: ${{ needs.audit.outputs.audit_phase }}
+          AUDIT_OUTCOME: ${{ needs.audit.outputs.audit_outcome }}
           CANDIDATE_COUNT: ${{ needs.audit.outputs.candidate_count }}
           CANDIDATE_TOTAL: ${{ needs.audit.outputs.candidate_total }}
           CANDIDATE_BATCH_START: ${{ needs.audit.outputs.candidate_batch_start }}
@@ -1111,6 +1127,8 @@ jobs:
 
           Run: ${RUN_URL}
           Audited base: ${AUDITED_BASE_SHA:-unavailable}
+          Last audit phase: ${AUDIT_PHASE:-unavailable}
+          Live results: ${AUDIT_OUTCOME:-unavailable}
           Candidate queue: ${CANDIDATE_COUNT:-0} in this batch (start ${CANDIDATE_BATCH_START:-0}, size ${CANDIDATE_BATCH_SIZE:-0}; ${CANDIDATE_TOTAL:-0} total).
 
           Review the run artifacts, where present, in this order:
