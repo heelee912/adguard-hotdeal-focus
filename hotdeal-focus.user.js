@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdGuard Hotdeal Focus Reader Gate
 // @namespace    https://github.com/heelee912/adguard-hotdeal-focus
-// @version      0.6.104
+// @version      0.6.105
 // @description  Content-preserving hot-deal reader with automatic noise filtering.
 // @match        https://*.clien.net/*
 // @match        https://*.ppomppu.co.kr/*
@@ -41,7 +41,7 @@
   "use strict";
 
   const PROTOCOL_VERSION = "2";
-  const GENERATOR_VERSION = "0.6.104";
+  const GENERATOR_VERSION = "0.6.105";
   const RELEASE_URLS = Object.freeze({
     download: "https://heelee912.github.io/adguard-hotdeal-focus/hotdeal-focus.user.js",
     update: "https://heelee912.github.io/adguard-hotdeal-focus/hotdeal-focus.user.js",
@@ -321,7 +321,7 @@
             "requiredRoles": ["title", "product", "body", "comments"],
             "roleProjection": {"title":{"mode":"metadata-shallow"},"body":{"mode":"atomic-boundary","ignored":[]},"product":{"mode":"atomic-boundary","cardinality":"required","order":"before-body","selectors":[".topTitle-link"],"ignored":[".topTitle-link > .affiliate-img",".topTitle-link > .affiliate-sign"]},"comments":{"mode":"classified-children"}},
             "hints": {
-              "title": ["#topTitle > h1"],
+              "title": ["#topTitle h1"],
               "product": [".topTitle-link"],
               "body": [".board-contents"],
               "comments": ["#comment_list_area"],

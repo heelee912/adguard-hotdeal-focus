@@ -3,7 +3,7 @@
   "metadata": {
     "title": "AdGuard Hotdeal Focus",
     "description": "Shows only the hot-deal title, purchase information, article body, and comments.",
-    "version": "0.6.104",
+    "version": "0.6.105",
     "expires_hours": 12,
     "license": "MIT",
     "rollback_of": null
@@ -118,7 +118,7 @@
             "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=737862"
           ],
           "ancestor_markers": [
-            "#topTitle > h1",
+            "#topTitle h1",
             ".subject_preface",
             ".topTitle-link",
             ".board-contents",
@@ -131,7 +131,7 @@
             "#comment_list_area"
           ],
           "preserve_shallow": [
-            "#topTitle > h1"
+            "#topTitle h1"
           ],
           "required_roles": [
             "title",
@@ -141,7 +141,7 @@
           ],
           "required_groups": {
             "title": [
-              "#topTitle > h1"
+              "#topTitle h1"
             ],
             "body": [
               ".board-contents"
