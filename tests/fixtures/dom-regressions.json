@@ -53,6 +53,15 @@
       "body_html": "<main class=\"wrapper container\" data-fixture-node-id=\"shell\"><section id=\"topTitle\"><h1 data-fixture-node-id=\"title\">DOM regression fixture</h1><dl class=\"subject_preface topTitle-link\" data-fixture-node-id=\"product\"><dt>Product price</dt><dd>USD 10 <a href=\"https://shop.invalid/product\">buy product</a></dd></dl></section><article class=\"board-contents\" data-fixture-node-id=\"body\"><p>This synthetic hot deal article body is deliberately longer than one hundred characters so semantic scoring recognizes a complete article without retaining any real post text or personal data.</p><p>Second content paragraph.</p></article><div id=\"comment_list_area\" role=\"feed\" data-fixture-node-id=\"comments\"><div id=\"iC_201\" class=\"comment_wrapper comment_template_depth1\">first comment</div><div id=\"iC_202\" class=\"comment_wrapper comment_template_depth2 alternate\"><span>reply content</span></div></div></main>"
     },
     {
+      "id": "ppomppu-pc-wrapped-title",
+      "site_id": "ppomppu",
+      "layout_id": "pc",
+      "vintage": "wrapped-title",
+      "profile": "desktop",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=99000004",
+      "body_html": "<main class=\"wrapper container\" data-fixture-node-id=\"shell\"><section id=\"topTitle\"><div class=\"topTitle-title\"><h1 data-fixture-node-id=\"title\">DOM regression fixture</h1></div><dl class=\"subject_preface topTitle-link\" data-fixture-node-id=\"product\"><dt>Product price</dt><dd>USD 10 <a href=\"https://shop.invalid/product\">buy product</a></dd></dl></section><article class=\"board-contents\" data-fixture-node-id=\"body\"><p>This synthetic hot deal article body is deliberately longer than one hundred characters so semantic scoring recognizes a complete article without retaining any real post text or personal data.</p><p>Second content paragraph.</p></article><div id=\"comment_list_area\" role=\"feed\" data-fixture-node-id=\"comments\"><div id=\"iC_201\" class=\"comment_wrapper comment_template_depth1\">first comment</div><div id=\"iC_202\" class=\"comment_wrapper comment_template_depth2 alternate\"><span>reply content</span></div></div></main>"
+    },
+    {
       "id": "ppomppu-pc-empty-comments-composer",
       "site_id": "ppomppu",
       "layout_id": "pc",
