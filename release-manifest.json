@@ -2,12 +2,12 @@
   "artifacts": {
     "hotdeal-focus.user.js": {
       "bytes": 430021,
-      "canonicalTextSha256": "d090b71d3028a0d9363f01c4f4d6e92e32bf7fea4fbaffdf95f9d0ffa2438aa3",
-      "sha256": "79588596f9037bada8e7b4c0fe5f0f8e0a6d35410e1399789a9291f632db5860",
-      "version": "0.6.105"
+      "canonicalTextSha256": "0cbe32590560d73f1b1822cfd777b9df191cd5d189113c7e098ba7dca05dc292",
+      "sha256": "82be4f88486959c6ec2b8ae02e13f1eea8ad50566072324eb74d3e04d2873d72",
+      "version": "0.6.106"
     }
   },
-  "configSha256": "7b4ecf5aa789e36582c46f50bebf0dd348c4a1c6704f0ca3009ce1ff8c993166",
+  "configSha256": "b699a986f1f9070bab5e2d66acaadd66b8539f60d5f26d61caadd1ec06dcfeba",
   "coverage": {
     "approvedVariantCount": 0,
     "contractCount": 9,
@@ -212,39 +212,39 @@
       }
     ]
   },
-  "generatorVersion": "0.6.105",
+  "generatorVersion": "0.6.106",
   "installUrl": "https://heelee912.github.io/adguard-hotdeal-focus/hotdeal-focus.user.js",
   "promotion": null,
   "protocolVersion": 2,
-  "releaseVersion": "0.6.105",
+  "releaseVersion": "0.6.106",
   "rollback_of": null,
   "schemaVersion": 2,
   "sourceIntegrity": {
     "config/sites.json": {
       "bytes": 25653,
-      "sha256": "7b4ecf5aa789e36582c46f50bebf0dd348c4a1c6704f0ca3009ce1ff8c993166"
+      "sha256": "b699a986f1f9070bab5e2d66acaadd66b8539f60d5f26d61caadd1ec06dcfeba"
     },
     "filter-static.txt": {
       "bytes": 8746,
-      "sha256": "d0382769bfc8432eab92116a73e075c1e046f29a35f407f54a96c8fa1e5a7fa9"
+      "sha256": "ee695279bb105aa09ef54ca3117e2733cf9a406c66c3421cd234c97543bb2bfc"
     },
     "package-lock.json": {
       "bytes": 1830,
-      "sha256": "6edb5f1ace86acfcc542fb23f0e18495a6096b4e6875a459bf1cc43d6272d48a"
+      "sha256": "20661b8ff56b50c949bc62f7be708f06d773f2ef6c71305e7fae899744fd0ecc"
     },
     "package.json": {
       "bytes": 2455,
-      "sha256": "010d6fad6d2af9d28b35892b9d8a8e88758d5050e308ae23132d55a14d8a0d14"
+      "sha256": "054d9c003eb2b97fb8160d64d365da9949498bc8ec016e7ed33f8122e60afaf8"
     },
     "state/release-high-water.json": {
-      "bytes": 32633,
+      "bytes": 33041,
       "mode": "append-only-prefix-v1",
-      "recordCount": 80,
-      "sha256": "7061d861ed37fddf606a15a1949f04b74e21342753fd0ae1ae8c8adb07503e33"
+      "recordCount": 81,
+      "sha256": "9bad101e726b636aa0b1d025d89a4484d298877ea025fe76d990565d814d7f4f"
     },
     "tests/fixtures/behavior-baseline.json": {
-      "bytes": 3561,
-      "sha256": "1fb0d88291dca27c441fcc53e39a033de96ea00a23a00ccc60a8d20e7828b9a8"
+      "bytes": 3668,
+      "sha256": "704d716c6e9ef48e892552138b5ea3244faa8d792878afc2afb2a5f209955ce0"
     },
     "tests/fixtures/dom-regressions.json": {
       "bytes": 41893,

@@ -1053,6 +1053,19 @@
         "canonicalTextSha256": "d090b71d3028a0d9363f01c4f4d6e92e32bf7fea4fbaffdf95f9d0ffa2438aa3",
         "sha256": "79588596f9037bada8e7b4c0fe5f0f8e0a6d35410e1399789a9291f632db5860"
       }
+    },
+    {
+      "bundleSha256": "e34b03e89da5e617ff258830f1a31debaf2496eef0201b793bf3ab817ee8dcbb",
+      "manifest": {
+        "bytes": 6283,
+        "sha256": "46358c776bf05ef04528bfe03a6c3c945f80d5c43120e682799ddc6e2ef0f1eb"
+      },
+      "releaseVersion": "0.6.106",
+      "userscript": {
+        "bytes": 430021,
+        "canonicalTextSha256": "0cbe32590560d73f1b1822cfd777b9df191cd5d189113c7e098ba7dca05dc292",
+        "sha256": "82be4f88486959c6ec2b8ae02e13f1eea8ad50566072324eb74d3e04d2873d72"
+      }
     }
   ],
   "schemaVersion": 1
